@@ -8,12 +8,11 @@ RUN useradd -m appuser
 WORKDIR /app
 RUN chown appuser:appuser /app
 # Copy application files and set ownership.
-# Switch to the non-root user
 COPY --chown=appuser:appuser main.py requirements.txt ./
+# Switch to the non-root user
 USER appuser
 
 # Create a virtual environment using python3 for clarity
-# ENV PATH="/usr/bin:/bin:/usr/local/bin:$PATH"
 RUN python -m venv .venv
 # Add the virtual environment's bin directory to the PATH
 ENV PATH="/app/.venv/bin:$PATH"
