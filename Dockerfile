@@ -23,4 +23,4 @@ RUN python -m pip install -U setuptools cython wheel pip
 RUN pip3 install -r requirements.txt
 
 # Set the entrypoint for the application
-ENTRYPOINT ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "80"]
+ENTRYPOINT ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
